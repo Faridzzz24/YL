@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>eh, liat deh</title>
+  <meta name="description" content="coba buka bentar" />
+  <meta property="og:title" content="eh, liat deh" />
+  <meta property="og:description" content="coba buka bentar" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐥</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Lagu utama: rumahsakit - Kuning -->
+  <audio id="bg-music" src="./rumahsakit%20-%20Kuning.mp3" loop preload="auto"></audio>
+
+  <!-- Layer partikel sentuhan global -->
+  <div id="touch-fx-layer" aria-hidden="true"></div>
+  <!-- Layer bebek kecil membal -->
+  <div id="duck-playground" aria-hidden="true"></div>
+
+  <!-- LAYAR PEMBUKA MINIMALIS (TANPA SPOILER, LANGSUNG PLAY LAGU KUNING) -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-floating-deco deco-1">⭐</div>
+    <div class="intro-floating-deco deco-2">✨</div>
+    <div class="intro-floating-deco deco-3">🐥</div>
+    <div class="intro-floating-deco deco-4">🫧</div>
+
+    <div class="ticket-card ticket-card-minimal" id="intro-ticket">
+      <div class="ticket-notch notch-left"></div>
+      <div class="ticket-notch notch-right"></div>
+
+      <div class="ticket-top-stack">
+        <div class="ticket-mascot" id="intro-mascot">
+          <span class="mascot-emoji">🐥</span>
+        </div>
+      </div>
+
+      <h1 class="ticket-title">eh, liat deh</h1>
+
+      <button type="button" id="btn-enter" class="btn-arcade btn-primary-arcade full-width">
+        <span class="btn-arcade-face">buka</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <div id="app-shell" class="app-shell is-locked">
+    <!-- Top Floating Music & Mascot Bar -->
+    <header class="topbar">
+      <div class="topbar-brand" id="brand-poke">
+        <div class="mascot-avatar" id="header-mascot">
+          <div class="eye eye-left"><div class="pupil"></div></div>
+          <div class="eye eye-right"><div class="pupil"></div></div>
+          <div class="beak"></div>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title">rumahsakit - kuning</span>
+          <span class="brand-sub" id="mascot-status">now playing</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="eq-pill is-playing" id="eq-indicator" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <button type="button" id="btn-music" class="pill-btn is-active" aria-label="Putar atau jeda lagu">
+          <span id="music-icon">⏸️</span>
+          <span id="music-label" class="hide-xs">pause</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero-section">
+        <h2 class="hero-heading">
+          gini terus ya <span class="highlight-scribble">cantiknya.</span>
+        </h2>
+
+        <div class="quick-toys-row">
+          <button type="button" class="toy-chip" data-action="flowers">
+            <span>✨</span> sparkle
+          </button>
+          <button type="button" class="toy-chip" data-action="spawn-duck">
+            <span>🐥</span> bebek
+          </button>
+          <button type="button" class="toy-chip" data-action="bubbles">
+            <span>🫧</span> bubble
+          </button>
+          <button type="button" class="toy-chip toy-chip-booth" id="btn-open-booth-hero">
+            <span>📸</span> bikin story
+          </button>
+        </div>
+      </section>
+
+      <!-- BAGIAN 1: KARTU GESER -->
+      <section class="deck-section" aria-labelledby="deck-heading">
+        <div class="section-header">
+          <div>
+            <h3 id="deck-heading" class="section-title">geser aja</h3>
+          </div>
+          <div class="deck-counter-badge">
+            <span id="deck-index-label">1</span> / 11
+          </div>
+        </div>
+
+        <div class="swipe-stage-wrap">
+          <div id="swipe-deck" class="swipe-deck">
+            <!-- Diisi oleh script.js -->
+          </div>
+        </div>
+
+        <div class="deck-controls">
+          <button type="button" id="btn-deck-left" class="btn-arcade btn-mint-arcade">
+            <span class="btn-arcade-face">👈</span>
+          </button>
+          <button type="button" id="btn-deck-flip" class="btn-arcade btn-lavender-arcade">
+            <span class="btn-arcade-face">🔄 balik</span>
+          </button>
+          <button type="button" id="btn-deck-right" class="btn-arcade btn-yellow-arcade">
+            <span class="btn-arcade-face">⭐</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- BAGIAN 2: GALERI POLAROID -->
+      <section class="gallery-section" aria-labelledby="gallery-heading">
+        <div class="section-header">
+          <div>
+            <h3 id="gallery-heading" class="section-title">galeri</h3>
+          </div>
+          <div class="filter-pills" id="gallery-filters">
+            <button type="button" class="filter-pill is-active" data-filter="all">semua</button>
+            <button type="button" class="filter-pill" data-filter="pantai">pantai</button>
+            <button type="button" class="filter-pill" data-filter="indoor">selfie</button>
+            <button type="button" class="filter-pill" data-filter="kuliner">kalem</button>
+          </div>
+        </div>
+
+        <!-- Grid 11 Foto -->
+        <div id="polaroid-grid" class="polaroid-grid">
+          <!-- Diisi oleh script.js -->
+        </div>
+      </section>
+
+      <!-- BAGIAN 3: ACAK FOTO & KUIS DETAIL FOTO -->
+      <section class="arcade-grid-section">
+        <div class="toy-box gacha-box">
+          <div>
+            <h3 class="section-title">acak foto</h3>
+          </div>
+
+          <div class="gacha-screen" id="gacha-screen">
+            <div class="gacha-placeholder" id="gacha-placeholder">
+              <span class="gacha-big-emoji">🎲</span>
+            </div>
+            <div class="gacha-result is-hidden" id="gacha-result">
+              <div class="gacha-img-frame" id="gacha-img-frame">
+                <div class="img-stage">
+                  <img id="gacha-img" src="./4.jpeg" alt="Pilihan acak" />
+                </div>
+              </div>
+              <div class="gacha-text-wrap">
+                <span class="gacha-tag" id="gacha-tag">#01</span>
+                <h4 id="gacha-title">-</h4>
+                <p id="gacha-advice">-</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-gacha" class="btn-arcade btn-primary-arcade full-width">
+            <span class="btn-arcade-face">puter 🎲</span>
+          </button>
+        </div>
+
+        <!-- KUIS LUCU DETAIL FOTO -->
+        <div class="toy-box quiz-box">
+          <div class="quiz-top-row">
+            <h3 class="section-title">tebak detail foto 👀</h3>
+            <span class="quiz-step-pill" id="quiz-progress">1 / 4</span>
+          </div>
+
+          <div class="quiz-body" id="quiz-body">
+            <p class="quiz-question" id="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback is-hidden" id="quiz-feedback"></div>
+          </div>
+
+          <button type="button" id="btn-quiz-next" class="btn-arcade btn-mint-arcade full-width is-hidden">
+            <span class="btn-arcade-face" id="btn-quiz-next-label">lanjut 👉</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER FILMSTRIP INTERAKTIF -->
+    <footer class="footer">
+      <div class="footer-card">
+        <div class="footer-strip-head">
+          <span class="footer-strip-title">🎞️ 11/11 lengkap</span>
+          <span class="footer-strip-sub">tap foto kecilnya kalo mau liat lagi</span>
+        </div>
+
+        <div class="footer-filmstrip" id="footer-filmstrip">
+          <!-- 11 mini thumbnails diisi script.js -->
+        </div>
+
+        <div class="footer-bottom-row">
+          <span class="footer-song-pill">♪ rumahsakit - kuning</span>
+          <div class="footer-btn-group">
+            <button type="button" id="btn-open-booth-footer" class="pill-btn is-active">
+              📸 share ig story
+            </button>
+            <button type="button" id="btn-footer-duck" class="pill-btn">
+              🐥 lepas bebek
+            </button>
+            <button type="button" id="btn-back-top" class="pill-btn">
+              ⬆️ balik atas
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL PHOTOBOOTH IG STORY (9:16) -->
+  <div id="booth-modal" class="booth-modal is-hidden" role="dialog" aria-modal="true" aria-label="Buat photobooth untuk IG Story">
+    <div class="lightbox-backdrop" id="booth-backdrop"></div>
+    <div class="booth-dialog">
+      <button type="button" id="booth-close" class="lightbox-close" aria-label="Tutup">✕</button>
+
+      <div class="booth-preview-col">
+        <div class="booth-canvas-wrap">
+          <canvas id="booth-canvas" width="1080" height="1920"></canvas>
+        </div>
+        <span class="booth-drag-hint">geser fotonya langsung buat ngepasin ↕️</span>
+      </div>
+
+      <div class="booth-controls-col">
+        <div class="booth-head">
+          <h3>photobooth story 📸</h3>
+          <button type="button" id="btn-booth-random" class="mini-reset-btn">🎲 acak 4 foto</button>
+        </div>
+
+        <div class="booth-block">
+          <span class="booth-label">teks bawah (bebas)</span>
+          <input
+            type="text"
+            id="booth-custom-text"
+            class="booth-text-input"
+            maxlength="34"
+            value="4 cuts ✦"
+            placeholder="tulis teks sendiri..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="booth-block">
+          <span class="booth-label">warna frame</span>
+          <div class="booth-themes" id="booth-themes">
+            <button type="button" class="theme-dot is-active" data-theme="kuning" title="Kuning" style="--dot-bg: #ffe680;"></button>
+            <button type="button" class="theme-dot" data-theme="cream" title="Cream" style="--dot-bg: #fffdf5;"></button>
+            <button type="button" class="theme-dot" data-theme="pink" title="Pink" style="--dot-bg: #ffd6e6;"></button>
+            <button type="button" class="theme-dot" data-theme="dark" title="Hitam" style="--dot-bg: #242033;"></button>
+          </div>
+        </div>
+
+        <div class="booth-block">
+          <div class="booth-label-row">
+            <span class="booth-label">pilih 4 foto</span>
+            <span class="booth-count" id="booth-selected-count">4 / 4</span>
+          </div>
+          <div class="booth-picker-grid" id="booth-picker-grid">
+            <!-- 11 thumbnail pilihan diisi script.js -->
+          </div>
+        </div>
+
+        <p class="booth-status" id="booth-status"></p>
+
+        <div class="booth-cta-group">
+          <button type="button" id="btn-booth-share" class="btn-arcade btn-primary-arcade full-width">
+            <span class="btn-arcade-face">share ke ig story 📲</span>
+          </button>
+          <button type="button" id="btn-booth-download" class="btn-arcade btn-mint-arcade full-width">
+            <span class="btn-arcade-face">simpan png hd 💾</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX ZOOM FOTO -->
+  <div id="lightbox-modal" class="lightbox-modal is-hidden" role="dialog" aria-modal="true" aria-label="Tampilan penuh foto">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-card">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Tutup">✕</button>
+      <div class="lightbox-media-wrap" id="lightbox-media-wrap">
+        <div class="img-stage">
+          <img id="lightbox-img" src="" alt="Preview foto" />
+        </div>
+      </div>
+      <div class="lightbox-meta">
+        <span class="lightbox-badge" id="lightbox-badge"></span>
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
